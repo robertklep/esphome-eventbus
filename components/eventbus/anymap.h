@@ -23,8 +23,8 @@ private:
 public:
   class Proxy {
   private:
-    std::unordered_map<std::string, Value>& data;
     std::string key;
+    std::unordered_map<std::string, Value>& data;
 
     inline const Value* get_value() const {
       return data.contains(key) ? &data[key] : nullptr;
