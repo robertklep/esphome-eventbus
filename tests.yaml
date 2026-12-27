@@ -108,6 +108,18 @@ esphome:
         id: mytext
         value: "string"
 
+    # component actions
+    - eventbus.emit:
+        event: component-actions
+        data: !lambda |-
+          data["str"] = "string";
+          data["stdstr"] = std::string("string");
+          data["num"] = 123;
+          data["numstr"] = "123";
+          data["flt"] = 123.456F;
+          data["fltstr"] = "123.456";
+          data["bool"] = true;
+
     # done
     - lambda: |-
         ESP_LOGW("", "All tests completed!");
@@ -331,6 +343,7 @@ eventbus:
           assert(data["flt"]);
           assert(data["fltstr"]);
           assert(! data["missing"]);
+          ESP_LOGW("", "Success");
 
     - event:
         - nested-arguments
@@ -342,6 +355,14 @@ eventbus:
             assert(str == "string");
           }
           ESP_LOGW("", "Success");
+
+    - event:
+        - component-actions
+      then:
+        lambda: |-
+          // XXX: this triggers the `on_value` action of the template text sensor,
+          //      so "Success" will be logged there
+          id(mytext).publish_state(data["str"].as<std::string>());
 
 # this component is here to test nested arguments (in this case `x`) being passed in
 text:
