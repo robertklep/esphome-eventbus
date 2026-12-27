@@ -12,7 +12,7 @@ Add the following to your project's YAML:
 
 ```yaml
 external_components:
-  - source: github://robertklep/esphome-eventbus@v1.0.1
+  - source: github://robertklep/esphome-eventbus@v1.1.0
     components: [ eventbus ]
     refresh: never
 
